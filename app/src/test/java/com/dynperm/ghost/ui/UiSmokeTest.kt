@@ -71,4 +71,53 @@ class UiSmokeTest {
     fun helpActivityLaunches() {
         assertNotNull(launch(HelpActivity::class.java))
     }
+
+    /**
+     * 回归测试：MaterialCardView 继承自 FrameLayout，如果往卡片里直接 addView 多个子 View，
+     * 它们会全部叠在左上角导致文字重叠。所有卡片的直接子 View 必须只有 1 个纵向/横向内容容器。
+     */
+    @Test
+    fun cardsHaveExactlyOneContentContainer() {
+        val activities = listOf(
+            launch(MainActivity::class.java),
+            launch(AppRuleActivity::class.java) {
+                it.putExtra("pkg", "com.example.demo")
+                it.putExtra("label", "演示应用")
+            },
+            launch(SettingsActivity::class.java),
+            launch(DemoActivity::class.java),
+            launch(HelpActivity::class.java)
+        )
+        var cardCount = 0
+        for (activity in activities) {
+            ShadowLooper.idleMainLooper()
+            val cards = ArrayList<android.view.View>()
+            collectCards(activity.window.decorView, cards)
+            org.junit.Assert.assertTrue(
+                "${activity.javaClass.simpleName} 应至少包含一张卡片",
+                cards.isNotEmpty()
+            )
+            for (card in cards) {
+                cardCount++
+                org.junit.Assert.assertEquals(
+                    "${activity.javaClass.simpleName} 的卡片必须只有 1 个内容容器，避免子 View 重叠",
+                    1, (card as android.view.ViewGroup).childCount
+                )
+                org.junit.Assert.assertTrue(
+                    "卡片内容容器应为 LinearLayout",
+                    card.getChildAt(0) is android.widget.LinearLayout
+                )
+            }
+        }
+        org.junit.Assert.assertTrue("应遍历到卡片", cardCount >= 5)
+    }
+
+    private fun collectCards(v: android.view.View, out: MutableList<android.view.View>) {
+        if (v is com.google.android.material.card.MaterialCardView) {
+            out.add(v)
+        }
+        if (v is android.view.ViewGroup) {
+            for (i in 0 until v.childCount) collectCards(v.getChildAt(i), out)
+        }
+    }
 }

@@ -3,13 +3,14 @@
 基于 **LSPosed / Xposed** 的 Android 隐私模块：不做全局固定伪装，而是按**用户操作行为**动态控制定位、相机、麦克风权限——平时隐身，点击「附近商家」「扫一扫」「按住说话」这类按钮的瞬间才临时放行真实权限，倒计时结束自动收回。
 
 - 模块包名：`com.dynperm.ghost`
-- 版本：`1.0.0`（versionCode 1）
+- 版本：`1.0.1`（versionCode 2）
+- 更新日志：**v1.0.1** 修复首版中各卡片内多个子控件叠在同一位置、导致文字重叠的问题，并新增卡片布局回归测试；**v1.0.0** 首个版本
 - 适用环境：Android 8.0+（minSdk 26，targetSdk 34），LSPosed（API 93+，使用 New XSharedPreferences）
 - 源码仓库：<https://github.com/Norri15/PermissionGhost>
-- 已构建 APK：[GitHub Releases v1.0.0](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.0)（文件名 `PermissionGhost-v1.0.0.apk`）
-  - 直接下载：<https://github.com/Norri15/PermissionGhost/releases/download/v1.0.0/PermissionGhost-v1.0.0.apk>
-  - 备用镜像（jsDelivr，国内更快）：<https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.0.apk>
-  - 大小 4,650,049 字节；SHA-256：`AC5DE81911F340EF659FFD770FE20B89E891EAE665437FA8A35F91FA5AD09B87`
+- 已构建 APK：[GitHub Releases v1.0.1](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.1)（文件名 `PermissionGhost-v1.0.1.apk`）
+  - 直接下载：<https://github.com/Norri15/PermissionGhost/releases/download/v1.0.1/PermissionGhost-v1.0.1.apk>
+  - 备用镜像（jsDelivr，国内更快）：<https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.1.apk>
+  - 大小 4,650,225 字节；SHA-256：`4707CECD9C6B21D29D8A0207D9C8E0B5D429FE59540F91EC53207D6E99FC603A`
 
 ---
 
@@ -128,8 +129,8 @@ PermissionGhost/
 │       │   │       ├── HelpActivity.kt      # 使用说明 / 限制说明
 │       │   │       └── UiKit.kt             # 主题化控件（SegmentedControl、KeywordEditor 等）
 │       │   └── res/                         # 颜色、主题、矢量图标、自适应启动图标
-│       └── test/                            # 28 个单元测试（JVM + Robolectric）
-├── dist/PermissionGhost-v1.0.0.apk         # 已签名安装包（与 Releases 资源、jsDelivr 镜像一致；debug 签名见 §8）
+│       └── test/                            # 29 个单元测试（JVM + Robolectric）
+├── dist/PermissionGhost-v1.0.1.apk         # 已签名安装包（与 Releases 资源、jsDelivr 镜像一致；debug 签名见 §8）
 ├── gradle/wrapper/                          # Gradle 8.7 Wrapper
 ├── build.gradle.kts / settings.gradle.kts / gradle.properties / gradlew(.bat)
 └── README.md
@@ -146,7 +147,7 @@ PermissionGhost/
 cd PermissionGhost
 
 ./gradlew :app:assembleRelease        # 生成 app/build/outputs/apk/release/app-release.apk
-./gradlew :app:testDebugUnitTest      # 运行 28 个单元测试
+./gradlew :app:testDebugUnitTest      # 运行 29 个单元测试
 ```
 
 也可以直接用 Android Studio（Ladybug 或更新版本）打开 `PermissionGhost/` 目录同步构建。
@@ -161,7 +162,7 @@ cd PermissionGhost
 
 ## 6. 安装与首次配置（5 步）
 
-1. 安装 [Releases](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.0) 中的 `PermissionGhost-v1.0.0.apk`（若 GitHub 下载缓慢或失败，可用 [jsDelivr 镜像](https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.0.apk)；或按 §5 自行构建），打开一次模块应用（首次启动会生成默认配置文件，供 Hook 进程读取）。
+1. 安装 [Releases](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.1) 中的 `PermissionGhost-v1.0.1.apk`（若 GitHub 下载缓慢或失败，可用 [jsDelivr 镜像](https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.1.apk)；或按 §5 自行构建），打开一次模块应用（首次启动会生成默认配置文件，供 Hook 进程读取）。
 2. 打开 **LSPosed 管理器 → 模块 → 权限动态隐身器**，启用模块。
 3. 在模块的 **作用域** 中勾选需要保护的目标应用（建议先只勾 1 个应用测试，例如地图 / 外卖 / 社交类 App）。
 4. **强行停止目标应用** 后重新打开（让 LSPosed 把模块加载进它的进程）。
@@ -191,13 +192,13 @@ PermissionGhost: AudioRecord.startRecording blocked (background), foreground=fal
 PermissionGhost: config reload failed: ...
 ```
 
-已执行的自动化测试（28 个，全部通过）：
+已执行的自动化测试（29 个，全部通过）：
 
 | 测试类 | 数量 | 覆盖内容 |
 | --- | --- | --- |
 | `PolicyEngineTest` | 17 | 平时空值 → 点击放行 → 10 秒到期假位置；假位置/智能/空值策略；始终隐身；后台占用与授权窗口内仍被后台拦截；触发词大小写不敏感与空关键词；配置热更新清除/保留授权状态；自定义时长；总开关与未启用应用透传 |
 | `ConfigCodecTest` | 2 | 配置 JSON 无损往返；非法 JSON / 未知枚举 / 重复关键词的容错回退 |
-| `UiSmokeTest` | 6 | Robolectric 启动全部 5 个页面并推进主线程消息，验证主题、资源与布局不会崩溃 |
+| `UiSmokeTest` | 7 | Robolectric 启动全部 5 个页面并推进主线程消息，验证主题、资源与布局不会崩溃；回归校验所有 MaterialCardView 卡片只有一个内容容器，防止子控件叠在一起 |
 | `UiInteractionTest` | 3 | 演示页点击「附近商家」→ 真实定位 → 推进 10.5 秒 → 自动变假位置；点击「扫一扫」→ 放行 → 切后台立即被占用；规则页分段选择、假位置选择与启用开关即时落盘 |
 
 ---

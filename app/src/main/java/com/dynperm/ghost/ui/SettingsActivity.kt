@@ -71,8 +71,8 @@ class SettingsActivity : AppCompatActivity() {
         head.addView(tv("默认临时放行时长", 15f, clr(R.color.text), bold = true), lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         durationValue = tv("", 15f, clr(R.color.accent), bold = true)
         head.addView(durationValue)
-        card.addView(head)
-        card.addView(
+        card.col.addView(head)
+        card.col.addView(
             tv("仅作用于此后新启用的应用；已配置应用保留各自时长，可在应用规则页单独调整。", 11.5f, clr(R.color.textDim)).apply {
                 layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 5)
                 setLineSpacing(0f, 1.2f)
@@ -90,7 +90,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
             }
         }
-        card.addView(slider, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 6))
+        card.col.addView(slider, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 6))
         parent.addView(card)
         updateDurationLabel()
     }
@@ -103,8 +103,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun buildCoordCard(parent: LinearLayout) {
         val card = card(pad = 16, radius = 20f)
-        card.addView(tv("假位置坐标", 15f, clr(R.color.text), bold = true))
-        card.addView(
+        card.col.addView(tv("假位置坐标", 15f, clr(R.color.text), bold = true))
+        card.col.addView(
             tv("用于定位的「假位置」与「智能」模式。默认 39.9042, 116.4074（北京）。", 11.5f, clr(R.color.textDim)).apply {
                 layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 5)
             }
@@ -122,13 +122,13 @@ class SettingsActivity : AppCompatActivity() {
         lngInput = coordInput()
         lngCol.addView(lngInput, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(44), t = 5))
         row.addView(lngCol)
-        card.addView(row)
+        card.col.addView(row)
 
         coordError = tv("", 11.5f, clr(R.color.red)).apply { visibility = View.GONE }
-        card.addView(coordError, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 6))
+        card.col.addView(coordError, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 6))
 
         coordPreview = tv("", 11.5f, clr(R.color.cyan))
-        card.addView(coordPreview, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 8))
+        card.col.addView(coordPreview, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 8))
 
         latInput.setText(String.format(Locale.US, "%.6f", ConfigManager.global.fakeLat))
         lngInput.setText(String.format(Locale.US, "%.6f", ConfigManager.global.fakeLng))
@@ -136,7 +136,7 @@ class SettingsActivity : AppCompatActivity() {
 
         val apply = btn("应用坐标", primary = true) { applyCoords() }
         apply.layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(44), t = 12)
-        card.addView(apply)
+        card.col.addView(apply)
         parent.addView(card)
     }
 
@@ -188,8 +188,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun buildKeywordCards(parent: LinearLayout) {
         val card = card(pad = 16, radius = 20f)
-        card.addView(tv("默认触发关键词", 15f, clr(R.color.text), bold = true))
-        card.addView(
+        card.col.addView(tv("默认触发关键词", 15f, clr(R.color.text), bold = true))
+        card.col.addView(
             tv("新启用应用时会复制到应用规则中；之后可在各自的应用规则页单独增删。", 11.5f, clr(R.color.textDim)).apply {
                 layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 5)
             }
@@ -201,7 +201,7 @@ class SettingsActivity : AppCompatActivity() {
                 tv(kindTitle(kind), 13.5f, clr(R.color.text), bold = true),
                 lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 8)
             )
-            card.addView(head)
+            card.col.addView(head)
 
             val initial = when (kind) {
                 PermKind.LOCATION -> ConfigManager.global.defaultLocationKeywords
@@ -217,7 +217,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 ConfigManager.setGlobal(next)
             }
-            card.addView(
+            card.col.addView(
                 editor,
                 lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 8)
             )
@@ -229,8 +229,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun buildDangerCard(parent: LinearLayout) {
         val card = card(pad = 16, radius = 20f, fill = R.color.panel, stroke = R.color.strokeSoft)
-        card.addView(tv("重置", 15f, clr(R.color.text), bold = true))
-        card.addView(
+        card.col.addView(tv("重置", 15f, clr(R.color.text), bold = true))
+        card.col.addView(
             tv("清空所有应用的单独规则（包括启用状态、关键词与时长）。全局参数与触发关键词保留。", 11.5f, clr(R.color.textDim)).apply {
                 layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 5)
                 setLineSpacing(0f, 1.2f)
@@ -240,7 +240,7 @@ class SettingsActivity : AppCompatActivity() {
         clearBtn.setTextColor(clr(R.color.red))
         clearBtn.strokeColor = android.content.res.ColorStateList.valueOf(clr(R.color.redDeep))
         clearBtn.layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(44), t = 12)
-        card.addView(clearBtn)
+        card.col.addView(clearBtn)
         parent.addView(card)
     }
 

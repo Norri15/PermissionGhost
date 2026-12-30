@@ -112,7 +112,7 @@ class DemoActivity : AppCompatActivity() {
 
         // 说明
         val intro = card(pad = 14, radius = 18f, fill = R.color.panelSoft, stroke = R.color.strokeSoft)
-        intro.addView(
+        intro.col.addView(
             tv(
                 "演示页直接运行与 Hook 引擎相同的策略核心（PolicyEngine），不需要 LSPosed 即可体验：" +
                     "点击下方模拟应用里的按钮，观察权限如何在瞬间临时放行、倒计时结束后自动收回。",
@@ -133,7 +133,7 @@ class DemoActivity : AppCompatActivity() {
             }
         )
         simHead.addView(simCol, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 10))
-        sim.addView(simHead)
+        sim.col.addView(simHead)
 
         foregroundControl = SegmentedControl(
             this,
@@ -144,15 +144,15 @@ class DemoActivity : AppCompatActivity() {
             addLog(if (foreground) "应用切回前台 → 相机 / 麦克风恢复前台可用策略" else "应用退到后台 → 相机 / 麦克风后台调用将返回「被占用」")
             updateStatuses()
         }
-        sim.addView(foregroundControl, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 12))
+        sim.col.addView(foregroundControl, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 12))
 
-        sim.addView(divider().apply { layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(1), t = 12, b = 2) })
+        sim.col.addView(divider().apply { layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(1), t = 12, b = 2) })
 
-        locWidgets = statusRow(sim, PermKind.LOCATION)
-        camWidgets = statusRow(sim, PermKind.CAMERA)
-        micWidgets = statusRow(sim, PermKind.MIC)
+        locWidgets = statusRow(sim.col, PermKind.LOCATION)
+        camWidgets = statusRow(sim.col, PermKind.CAMERA)
+        micWidgets = statusRow(sim.col, PermKind.MIC)
 
-        sim.addView(
+        sim.col.addView(
             tv("模拟 APP 内按钮（点击触发临时授权）", 11.5f, clr(R.color.textFaint), bold = true).apply {
                 layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 14, b = 4)
             }
@@ -173,9 +173,9 @@ class DemoActivity : AppCompatActivity() {
         btnRow.addView(bLoc, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, r = 4))
         btnRow.addView(bCam, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 4, r = 4))
         btnRow.addView(bMic, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 4))
-        sim.addView(btnRow)
+        sim.col.addView(btnRow)
 
-        sim.addView(
+        sim.col.addView(
             tv(
                 "相机 / 麦克风演示规则已开启「需点击触发按钮后才放行」；点击「扫一扫」或「按住说话」后开始 10 秒倒计时，切到后台则立即被占用。",
                 11f, clr(R.color.textFaint)
@@ -188,12 +188,12 @@ class DemoActivity : AppCompatActivity() {
 
         // 日志卡片
         val logCard = card(pad = 16, radius = 20f)
-        logCard.addView(tv("行为日志", 14.5f, clr(R.color.text), bold = true))
+        logCard.col.addView(tv("行为日志", 14.5f, clr(R.color.text), bold = true))
         logView = tv("", 11.5f, clr(R.color.textDim)).apply {
             setLineSpacing(0f, 1.35f)
             layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 8)
         }
-        logCard.addView(logView)
+        logCard.col.addView(logView)
         content.addView(logCard)
 
         addLog("演示开始：定位为动态模式（智能），相机 / 麦克风为动态模式（需点击触发）")

@@ -117,7 +117,7 @@ class AppRuleActivity : AppCompatActivity() {
         erow.addView(ecol, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 10, r = 8))
         enableSwitch = msw(rule.enabled) { checked -> onEnableToggled(checked) }
         erow.addView(enableSwitch)
-        enableCard.addView(erow)
+        enableCard.col.addView(erow)
         content.addView(enableCard)
 
         // 三个权限分区
@@ -129,8 +129,8 @@ class AppRuleActivity : AppCompatActivity() {
 
         // 提示
         val note = card(pad = 14, radius = 16f, fill = R.color.panelSoft, stroke = R.color.strokeSoft)
-        note.addView(tv("生效提示", 12.5f, clr(R.color.amber), bold = true))
-        note.addView(
+        note.col.addView(tv("生效提示", 12.5f, clr(R.color.amber), bold = true))
+        note.col.addView(
             tv(
                 "LSPosed 作用域决定模块能否进入目标应用进程；这里的开关只决定进入后是否按规则拦截。" +
                     "所有修改即时保存，Hook 进程会在 1 秒内热更新规则；首次启用后建议强行停止目标应用再重新打开。",
@@ -181,6 +181,7 @@ class AppRuleActivity : AppCompatActivity() {
     // =====================================================================
 
     private inner class PermSectionView(context: Context, val kind: PermKind) : MaterialCardView(context) {
+        private val body: LinearLayout = vBox()
         private val modeControl: SegmentedControl
         private val descView: TextView
         private val fallbackBox: LinearLayout
@@ -209,6 +210,10 @@ class AppRuleActivity : AppCompatActivity() {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(12) }
+            // MaterialCardView 是 FrameLayout，必须用一个纵向 LinearLayout 承载全部内容，避免子 View 重叠
+            addView(body, FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ))
 
             val curRule = rule.ruleOf(kind)
 
@@ -223,7 +228,7 @@ class AppRuleActivity : AppCompatActivity() {
                 }
             )
             header.addView(titleCol, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 10))
-            addView(header)
+            body.addView(header)
 
             // 模式选择
             modeControl = SegmentedControl(
@@ -235,14 +240,14 @@ class AppRuleActivity : AppCompatActivity() {
                 ),
                 curRule.mode.name
             ) { key -> onModeChanged(GuardMode.valueOf(key)) }
-            addView(
+            body.addView(
                 modeControl,
                 lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 14)
             )
 
             descView = tv("", 12f, clr(R.color.textDim))
             descView.setLineSpacing(0f, 1.2f)
-            addView(
+            body.addView(
                 descView,
                 lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 10)
             )
@@ -274,7 +279,7 @@ class AppRuleActivity : AppCompatActivity() {
                 fallbackControl = SegmentedControl(context, emptyList(), "") { }
                 fallbackDesc = tv("", 11f, clr(R.color.textFaint))
             }
-            addView(fallbackBox)
+            body.addView(fallbackBox)
 
             // 动态模式配置区
             dynamicBox = vBox()
@@ -352,7 +357,7 @@ class AppRuleActivity : AppCompatActivity() {
             )
             dynamicBox.addView(durationBox)
 
-            addView(dynamicBox)
+            body.addView(dynamicBox)
             refresh()
         }
 

@@ -110,17 +110,17 @@ class MainActivity : AppCompatActivity() {
             refreshStats()
         }
         row.addView(masterSwitch)
-        master.addView(row)
+        master.col.addView(row)
 
-        master.addView(divider().apply { layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(1), t = 12, b = 12) })
+        master.col.addView(divider().apply { layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(1), t = 12, b = 12) })
 
         val stats = hBox()
         statEnabled = addStat(stats, "已启用应用", R.color.accent)
         statDynamic = addStat(stats, "按需保护", R.color.cyan)
         statDuration = addStat(stats, "默认放行", R.color.amber)
-        master.addView(stats)
+        master.col.addView(stats)
 
-        master.addView(
+        master.col.addView(
             tv(
                 "首次使用：在 LSPosed 管理器中启用本模块，并将目标应用加入作用域；再回到这里打开应用开关。",
                 11f, clr(R.color.amber)
@@ -172,7 +172,7 @@ class MainActivity : AppCompatActivity() {
                 layoutParams = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 6)
             }
         )
-        c.addView(col, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        c.col.addView(col, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         c.setOnClickListener { onClick() }
         return c
     }

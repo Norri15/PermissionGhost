@@ -111,7 +111,17 @@ fun Context.card(
         ViewGroup.LayoutParams.MATCH_PARENT,
         ViewGroup.LayoutParams.WRAP_CONTENT
     ).apply { setMargins(0, 0, 0, dp(bottomMargin)) }
+    // MaterialCardView 继承自 FrameLayout：多个子 View 直接 addView 会层叠在同一位置，
+    // 因此统一在卡片内部放一个纵向 LinearLayout 作为唯一子容器，内容都加到这个容器里。
+    addView(vBox(), FrameLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+    ))
 }
+
+/** 卡片内容容器：card() 内部创建的纵向 LinearLayout，后续内容统一 add 到这里 */
+val MaterialCardView.col: LinearLayout
+    get() = getChildAt(0) as LinearLayout
 
 fun Context.iconBadge(iconRes: Int, tint: Int, bg: Int, sizeDp: Int = 38, iconDp: Int = 20): FrameLayout {
     val size = dp(sizeDp)

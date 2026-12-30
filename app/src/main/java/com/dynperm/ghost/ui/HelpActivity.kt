@@ -55,7 +55,7 @@ class HelpActivity : AppCompatActivity() {
             }
         )
         heroRow.addView(heroCol, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, l = 12))
-        hero.addView(heroRow)
+        hero.col.addView(heroRow)
         content.addView(hero)
 
         content.addView(
@@ -149,9 +149,9 @@ class HelpActivity : AppCompatActivity() {
         }
         head.addView(dot, lp(dp(8), dp(8), r = 8))
         head.addView(tv(title, 14.5f, clr(R.color.text), bold = true))
-        card.addView(head)
+        card.col.addView(head)
         for (line in lines) {
-            card.addView(
+            card.col.addView(
                 tv(line, 12f, clr(R.color.textDim)).apply {
                     layoutParams = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, t = 9)
                     setLineSpacing(0f, 1.3f)
