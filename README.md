@@ -7,6 +7,9 @@
 - 适用环境：Android 8.0+（minSdk 26，targetSdk 34），LSPosed（API 93+，使用 New XSharedPreferences）
 - 源码仓库：<https://github.com/Norri15/PermissionGhost>
 - 已构建 APK：[GitHub Releases v1.0.0](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.0)（文件名 `PermissionGhost-v1.0.0.apk`）
+  - 直接下载：<https://github.com/Norri15/PermissionGhost/releases/download/v1.0.0/PermissionGhost-v1.0.0.apk>
+  - 备用镜像（jsDelivr，国内更快）：<https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.0.apk>
+  - 大小 4,650,049 字节；SHA-256：`AC5DE81911F340EF659FFD770FE20B89E891EAE665437FA8A35F91FA5AD09B87`
 
 ---
 
@@ -126,7 +129,7 @@ PermissionGhost/
 │       │   │       └── UiKit.kt             # 主题化控件（SegmentedControl、KeywordEditor 等）
 │       │   └── res/                         # 颜色、主题、矢量图标、自适应启动图标
 │       └── test/                            # 28 个单元测试（JVM + Robolectric）
-├── dist/ （本地构建产物目录，不纳入仓库；APK 见 GitHub Releases，debug 签名见 §8）
+├── dist/PermissionGhost-v1.0.0.apk         # 已签名安装包（与 Releases 资源、jsDelivr 镜像一致；debug 签名见 §8）
 ├── gradle/wrapper/                          # Gradle 8.7 Wrapper
 ├── build.gradle.kts / settings.gradle.kts / gradle.properties / gradlew(.bat)
 └── README.md
@@ -158,7 +161,7 @@ cd PermissionGhost
 
 ## 6. 安装与首次配置（5 步）
 
-1. 安装 [Releases](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.0) 中的 `PermissionGhost-v1.0.0.apk`（或按 §5 自行构建），打开一次模块应用（首次启动会生成默认配置文件，供 Hook 进程读取）。
+1. 安装 [Releases](https://github.com/Norri15/PermissionGhost/releases/tag/v1.0.0) 中的 `PermissionGhost-v1.0.0.apk`（若 GitHub 下载缓慢或失败，可用 [jsDelivr 镜像](https://cdn.jsdelivr.net/gh/Norri15/PermissionGhost@main/dist/PermissionGhost-v1.0.0.apk)；或按 §5 自行构建），打开一次模块应用（首次启动会生成默认配置文件，供 Hook 进程读取）。
 2. 打开 **LSPosed 管理器 → 模块 → 权限动态隐身器**，启用模块。
 3. 在模块的 **作用域** 中勾选需要保护的目标应用（建议先只勾 1 个应用测试，例如地图 / 外卖 / 社交类 App）。
 4. **强行停止目标应用** 后重新打开（让 LSPosed 把模块加载进它的进程）。
