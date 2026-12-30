@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF070E18</color>
+    <color name="panel">#FF0F1A2B</color>
+    <color name="panelHigh">#FF16243A</color>
+    <color name="panelSoft">#FF122033</color>
+    <color name="stroke">#FF1E3350</color>
+    <color name="strokeSoft">#FF172A42</color>
+    <color name="accent">#FF2DE2A6</color>
+    <color name="accentDeep">#FF0C3D32</color>
+    <color name="accentInk">#FF06231D</color>
+    <color name="cyan">#FF4CC9F0</color>
+    <color name="cyanDeep">#FF10364A</color>
+    <color name="amber">#FFFFB454</color>
+    <color name="amberDeep">#FF43301A</color>
+    <color name="pink">#FFFF8FA3</color>
+    <color name="pinkDeep">#FF432230</color>
+    <color name="red">#FFFF5D73</color>
+    <color name="redDeep">#FF431C26</color>
+    <color name="text">#FFEAF2FF</color>
+    <color name="textDim">#FF8FA3BF</color>
+    <color name="textFaint">#FF5F7391</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="ic_launcher_bg">#FF0B1424</color>
+</resources>

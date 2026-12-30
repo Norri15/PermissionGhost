@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">权限动态隐身器</string>
+    <string name="app_desc">基于操作行为的动态权限控制：定位 / 相机 / 麦克风按需临时授予，超时自动切断</string>
+</resources>
